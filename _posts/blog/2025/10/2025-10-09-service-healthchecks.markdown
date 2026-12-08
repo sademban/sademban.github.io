@@ -45,11 +45,11 @@ Tip: many services host their status pages on Statuspage.io and expose a small J
 
 - GitLab
   - Status page: [https://status.gitlab.com/](https://status.gitlab.com/)
-  - API: [https://status.gitlab.com/api/v2/status.json](https://status.gitlab.com/api/v2/status.json)
+  - [Public status API (Status.io)](https://api.status.io/1.0/status/5b36dc6502d06804c08349f7)
   - Quick check:
 
     ```zsh
-    curl -s https://status.gitlab.com/api/v2/status.json | jq -r '.status.description'
+    curl -fsS https://api.status.io/1.0/status/5b36dc6502d06804c08349f7 | jq -er '.result.status_overall.status'
     ```
 
 - Bitbucket / Atlassian
@@ -71,8 +71,8 @@ Tip: many services host their status pages on Statuspage.io and expose a small J
 ## Cloud providers & Platform
 
 - AWS (global)
-  - Service Health Dashboard (public): [https://status.aws.amazon.com/](https://status.aws.amazon.com/)
-  - Personal/Account Health: [https://health.aws.amazon.com/](https://health.aws.amazon.com/) (requires login)
+  - [Public service health dashboard](https://health.aws.amazon.com/health/status)
+  - [Account health dashboard](https://health.aws.amazon.com/health/home) (requires login)
   - Tip: AWS doesn't provide a single simple JSON endpoint for all services publicly; prefer the dashboard or region-specific RSS/API.
 
 - Google Cloud

@@ -1,0 +1,65 @@
+en:
+  language: English
+  language_home: English home
+  navigation: Primary navigation
+  blog: Blog
+  tags: Tags
+  portfolio: Portfolio
+  about: About
+  contact: Contact
+  privacy: Privacy
+  writing: Writing
+  writing_intro: Practical notes by Nabin Sademba on containers, infrastructure, security, and developer tooling—based on problems I test or work through.
+  archive_date: "%b %d"
+  post_date: "%-d %B %Y"
+  by: by
+  empty_archive: No posts found here yet. Check back soon.
+  rights: All rights reserved.
+  subscribe: Subscribe via RSS
+ja:
+  language: 日本語
+  language_home: 日本語トップ
+  navigation: メインナビゲーション
+  site_title: sadembanのブログ
+  blog: ブログ
+  tags: タグ
+  portfolio: ポートフォリオ
+  about: プロフィール
+  contact: お問い合わせ
+  privacy: プライバシー
+  writing: 記事一覧
+  writing_intro: Nabin Sadembaが、コンテナ、インフラ、セキュリティ、開発ツールの実務で調べたことや試したことを記録しています。
+  archive_date: "%-m月%-d日"
+  post_date: "%Y年%-m月%-d日"
+  by: 著者
+  empty_archive: まだ記事がありません。
+  rights: 無断転載を禁じます。
+  subscribe: RSSで購読
+  tag_names:
+    aws: AWS
+    copilot: Copilot
+    cost-optimization: コスト最適化
+    css: CSS
+    devcontainers: Dev Containers
+    developer-experience: 開発者体験
+    docker: Docker
+    fukuoka: 福岡
+    github: GitHub
+    github-actions: GitHub Actions
+    infrastructure: インフラ
+    japan: 日本
+    javascript: JavaScript
+    jekyll: Jekyll
+    lambda: Lambda
+    linux: Linux
+    monitoring: 監視
+    ops: 運用
+    productivity: 生産性
+    reliability: 信頼性
+    security: セキュリティ
+    status: 稼働状況
+    tooling: 開発ツール
+    travel: 旅行
+    vscode: VS Code
+    windows: Windows
+    wsl: WSL

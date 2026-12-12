@@ -3,15 +3,20 @@ layout: default
 ---
 
 {%- assign home_posts = site.posts | where_exp: "post", "post.path contains '/blog/'" -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data.i18n[lang] -%}
+{%- if lang == 'ja' -%}
+  {%- assign home_posts = site.japanese_posts -%}
+{%- endif -%}
 {%- assign home_posts = home_posts | where_exp: "post", "post.noindex != true" -%}
 {%- assign home_posts = home_posts | where_exp: "post", "post.hidden != true" | sort: "date" | reverse -%}
-{%- assign date_format = page.timeline_date_format | default: "%b %d" -%}
+{%- assign date_format = page.timeline_date_format | default: ui.archive_date -%}
 {%- assign home_posts_by_year = home_posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
 
 <section class="writing-notes">
   <header class="writing-header">
-    <h1>Writing</h1>
-    <p class="writing-subhead">Practical notes by Nabin Sademba on containers, infrastructure, security, and developer tooling—based on problems I test or work through.</p>
+    <h1>{{ ui.writing }}</h1>
+    <p class="writing-subhead">{{ ui.writing_intro }}</p>
   </header>
 
   {%- if home_posts.size > 0 -%}
@@ -35,6 +40,6 @@ layout: default
       </ul>
     {%- endfor -%}
   {%- else -%}
-    <p class="empty-archive">No posts found yet.</p>
+    <p class="empty-archive">{{ ui.empty_archive }}</p>
   {%- endif -%}
 </section>

@@ -84,6 +84,16 @@ body {
   text-decoration: underline !important;
 }
 
+.site-nav .language-switch {
+  color: var(--site-link) !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html[lang="ja"] body {
+  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif !important;
+}
+
 .page-content {
   max-width: var(--site-content-width) !important;
   padding-bottom: 40px !important;

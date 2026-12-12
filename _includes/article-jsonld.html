@@ -4,13 +4,14 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
+  "inLanguage": {{ page.lang | default: site.lang | jsonify }},
   "headline": {{ page.title | jsonify }},
   "datePublished": "{{ page.date | date_to_xmlschema }}",
   "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
   "author": {
     "@type": "Person",
     "name": {{ site.author | jsonify }},
-    "url": {{ '/about/' | relative_url | absolute_url | jsonify }}
+    "url": {{ about_url | absolute_url | jsonify }}
   }{%- if page.image -%},
   "image": {{ page.image | relative_url | absolute_url | jsonify }}{%- endif -%},
   "url": {{ canonical_url | jsonify }},

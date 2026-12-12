@@ -1,6 +1,12 @@
 ---
 layout: default
 ---
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data.i18n[lang] -%}
+{%- assign about_url = '/about/' -%}
+{%- if lang == 'ja' -%}
+  {%- assign about_url = '/ja/about/' -%}
+{%- endif -%}
 {% include article-jsonld.html %}
 
 {%- assign post_author = site.author | default: page.author -%}
@@ -17,11 +23,11 @@ layout: default
 
 <article class="post-page">
 <header class="post-header">
-  <p class="post-date">{{ page.date | date: "%-d %B %Y" }}</p>
+  <p class="post-date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: ui.post_date }}</time></p>
   <h1>{{ page.title }}</h1>
 
 {%- if post_author_name -%}
-  <p class="post-author">by <a href="{{ '/about/' | relative_url }}">{{ post_author_name }}</a></p>
+  <p class="post-author">{{ ui.by }} <a href="{{ about_url | relative_url }}">{{ post_author_name }}</a></p>
 {%- endif -%}
 </header>
 
@@ -39,11 +45,15 @@ layout: default
 </div>
 
 {%- if post_tags and post_tags != empty -%}
-  <footer class="post-tags" aria-label="Post tags">
-    <span>tags:</span>
+  <footer class="post-tags" aria-label="{{ ui.tags }}">
+    <span>{{ ui.tags }}:</span>
     {%- for tag in post_tags -%}
       {%- assign tag_slug = tag | slugify -%}
-      <a href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">{{ tag }}</a>
+      {%- if lang == 'ja' -%}
+        <a href="{{ '/ja/tags/#tag-' | append: tag_slug | relative_url }}">{{ ui.tag_names[tag] | default: tag | escape }}</a>
+      {%- else -%}
+        <a href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">{{ tag | escape }}</a>
+      {%- endif -%}
     {%- endfor -%}
   </footer>
 {%- endif -%}

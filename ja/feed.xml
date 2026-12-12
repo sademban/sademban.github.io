@@ -1,0 +1,24 @@
+---
+layout: null
+sitemap: false
+permalink: /ja/feed.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+{%- assign posts = site.japanese_posts | sort: 'date' | reverse %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <title>{{ site.data.i18n.ja.site_title | xml_escape }}</title>
+  <id>{{ '/ja/feed.xml' | absolute_url }}</id>
+  <link rel="self" href="{{ '/ja/feed.xml' | absolute_url }}" />
+  <link href="{{ '/ja/' | absolute_url }}" />
+  <updated>{{ posts.first.date | default: site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.author | xml_escape }}</name></author>
+  {%- for post in posts limit: 10 %}
+  <entry>
+    <title>{{ post.title | xml_escape }}</title>
+    <id>{{ post.url | absolute_url }}</id>
+    <link href="{{ post.url | absolute_url }}" />
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    <summary>{{ post.description | xml_escape }}</summary>
+  </entry>
+  {%- endfor %}
+</feed>

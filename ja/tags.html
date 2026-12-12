@@ -1,0 +1,39 @@
+---
+layout: default
+title: タグ
+permalink: /ja/tags/
+description: 日本語の記事をテーマ別に探せます。
+adsense: false
+---
+{%- assign posts = site.japanese_posts | where_exp: 'post', 'post.noindex != true' -%}
+{%- assign posts = posts | where_exp: 'post', 'post.hidden != true' | sort: 'date' | reverse -%}
+{%- assign tags = posts | map: 'tags' | join: '|' | split: '|' | uniq | sort -%}
+{%- assign ui = site.data.i18n.ja -%}
+
+<section class="tags-archive">
+  <header class="tags-header">
+    <h1>テーマから探す</h1>
+    <p>日本語の記事 {{ posts.size }} 件を {{ tags.size }} のタグで分類しています。</p>
+  </header>
+
+  <ul class="topic-links" aria-label="タグ一覧">
+    {%- for tag in tags -%}
+      <li><a href="#tag-{{ tag | slugify }}">{{ ui.tag_names[tag] | default: tag | escape }}</a></li>
+    {%- endfor -%}
+  </ul>
+
+  {%- for tag in tags -%}
+    <section>
+      <h2 id="tag-{{ tag | slugify }}">{{ ui.tag_names[tag] | default: tag | escape }}</h2>
+      <ul class="tag-collection__list">
+        {%- assign tagged_posts = posts | where_exp: 'post', 'post.tags contains tag' -%}
+        {%- for post in tagged_posts -%}
+          <li>
+            <time class="tag-detail__date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: ui.archive_date }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endfor -%}
+</section>

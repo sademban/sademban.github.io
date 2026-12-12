@@ -1,5 +1,37 @@
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data.i18n[lang] -%}
+{%- assign home_path = '/' -%}
+{%- assign other_home = '/ja/' -%}
+{%- assign other_lang = 'ja' -%}
+{%- assign other_path = page.url | prepend: '/ja' -%}
+{%- assign other_posts = site.japanese_posts -%}
+{%- if lang == 'ja' -%}
+  {%- assign home_path = '/ja/' -%}
+  {%- assign other_home = '/' -%}
+  {%- assign other_lang = 'en' -%}
+  {%- assign other_path = page.url | remove_first: '/ja' -%}
+  {%- assign other_posts = site.posts -%}
+{%- endif -%}
+{%- assign alternate = other_posts | where: 'url', other_path | first -%}
+{%- unless alternate -%}
+  {%- assign alternate = site.pages | where: 'url', other_path | first -%}
+{%- endunless -%}
+{%- assign other_url = alternate.url | default: other_home -%}
+{%- assign other_ui = site.data.i18n[other_lang] -%}
+{%- assign other_label = other_ui.language -%}
+{%- unless alternate -%}
+  {%- assign other_label = other_ui.language_home -%}
+  {%- if lang == 'en' and page.tag -%}
+    {%- assign japanese_tag_posts = site.japanese_posts | where_exp: 'post', 'post.tags contains page.tag' -%}
+    {%- if japanese_tag_posts.size > 0 -%}
+      {%- assign tag_id = page.tag | slugify -%}
+      {%- assign other_url = '/ja/tags/#tag-' | append: tag_id -%}
+      {%- assign other_label = other_ui.language -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endunless -%}
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="{{ lang }}">
   <head>
     <meta charset='utf-8'>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,6 +40,11 @@
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
 
+    {% if alternate -%}
+    <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="{{ other_lang }}" href="{{ alternate.url | absolute_url }}">
+    {% endif -%}
+    <link rel="alternate" type="application/atom+xml" href="{{ home_path | append: 'feed.xml' | absolute_url }}" title="{{ ui.subscribe | escape }}">
 {% seo %}
 {%- if page.tracking != false -%}
 {% include ga4.html %}
@@ -22,15 +59,14 @@
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | default: site.github.repository_name }}</a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          {%- assign nav_titles = "Blog|Tags|Portfolio|About|Contact" | split: "|" -%}
-          {%- for nav_title in nav_titles -%}
-            {%- assign nav_page = site.pages | where: "title", nav_title | first -%}
-            {%- if nav_page -%}
-              <a href="{{ nav_page.url | relative_url }}">{{ nav_page.title | escape }}</a>
-            {%- endif -%}
+        <a class="site-title" href="{{ home_path | relative_url }}">{{ ui.site_title | default: site.title | escape }}</a>
+        <nav class="site-nav" aria-label="{{ ui.navigation }}">
+          {%- assign nav_items = 'blog,tags,portfolio,about,contact' | split: ',' -%}
+          {%- for item in nav_items -%}
+            {%- assign nav_url = home_path | append: item | append: '/' -%}
+            <a href="{{ nav_url | relative_url }}"{% if page.url == nav_url %} aria-current="page"{% endif %}>{{ ui[item] }}</a>
           {%- endfor -%}
+          <a class="language-switch" href="{{ other_url | relative_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}">{{ other_label }}</a>
         </nav>
       </div>
     </header>
@@ -39,6 +75,6 @@
         {{ content }}
     </main>
 
-    {% include footer.html %}
+    {% include footer.html ui=ui home_path=home_path %}
   </body>
 </html>

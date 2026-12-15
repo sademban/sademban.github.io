@@ -2,24 +2,31 @@ en:
   language: English
   language_home: English home
   navigation: Primary navigation
+  skip_to_content: Skip to content
   blog: Blog
   tags: Tags
   portfolio: Portfolio
   about: About
   contact: Contact
   privacy: Privacy
-  writing: Writing
-  writing_intro: Practical notes by Nabin Sademba on containers, infrastructure, security, and developer tooling—based on problems I test or work through.
+  home_intro: Developer based in Fukuoka, Japan. I write about cloud infrastructure, containers, and the tools I build.
+  home_writing: Recent writing
+  all_writing: All articles
   archive_date: "%b %d"
   post_date: "%-d %B %Y"
   by: by
   empty_archive: No posts found here yet. Check back soon.
   rights: All rights reserved.
   subscribe: Subscribe via RSS
+  tag_names:
+    aws: AWS
+    docker: Docker
+    vscode: VS Code
 ja:
   language: 日本語
   language_home: 日本語トップ
   navigation: メインナビゲーション
+  skip_to_content: 本文へ移動
   site_title: sadembanのブログ
   blog: ブログ
   tags: タグ
@@ -27,8 +34,9 @@ ja:
   about: プロフィール
   contact: お問い合わせ
   privacy: プライバシー
-  writing: 記事一覧
-  writing_intro: Nabin Sadembaが、コンテナ、インフラ、セキュリティ、開発ツールの実務で調べたことや試したことを記録しています。
+  home_intro: 福岡を拠点に活動する開発者です。クラウドインフラやコンテナ、開発したツールについて書いています。
+  home_writing: 最近の記事
+  all_writing: すべての記事
   archive_date: "%-m月%-d日"
   post_date: "%Y年%-m月%-d日"
   by: 著者

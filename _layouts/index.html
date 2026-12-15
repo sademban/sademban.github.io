@@ -5,40 +5,45 @@ layout: default
 {%- assign home_posts = site.posts | where_exp: "post", "post.path contains '/blog/'" -%}
 {%- assign lang = page.lang | default: site.lang -%}
 {%- assign ui = site.data.i18n[lang] -%}
+{%- assign home_path = '/' -%}
 {%- if lang == 'ja' -%}
   {%- assign home_posts = site.japanese_posts -%}
+  {%- assign home_path = '/ja/' -%}
 {%- endif -%}
 {%- assign home_posts = home_posts | where_exp: "post", "post.noindex != true" -%}
 {%- assign home_posts = home_posts | where_exp: "post", "post.hidden != true" | sort: "date" | reverse -%}
-{%- assign date_format = page.timeline_date_format | default: ui.archive_date -%}
-{%- assign home_posts_by_year = home_posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
 
-<section class="writing-notes">
-  <header class="writing-header">
-    <h1>{{ ui.writing }}</h1>
-    <p class="writing-subhead">{{ ui.writing_intro }}</p>
-  </header>
+<section class="home-profile" aria-labelledby="profile-name">
+  <img class="profile-mark" src="{{ '/assets/img/site-icon.svg' | relative_url }}" width="96" height="96" alt="">
+  <div class="profile-copy">
+    <h1 id="profile-name">{{ site.author | escape }}</h1>
+    <p>{{ ui.home_intro }}</p>
+    <div class="profile-links">
+      <a href="https://github.com/{{ site.github_username | escape }}">GitHub</a>
+      <a href="{{ home_path | append: 'portfolio/' | relative_url }}">{{ ui.portfolio }}</a>
+    </div>
+  </div>
+</section>
 
+<section class="home-writing" aria-labelledby="home-writing-title">
+  <h2 id="home-writing-title">{{ ui.home_writing }}</h2>
   {%- if home_posts.size > 0 -%}
-    {%- for year in home_posts_by_year -%}
-      <h2 class="writing-year">{{ year.name }}</h2>
-      <ul class="writing-list">
-        {%- assign yearly_posts = year.items | sort: "date" | reverse -%}
-        {%- for post in yearly_posts -%}
-          <li class="writing-entry">
-            <span class="writing-date">{{ post.date | date: date_format }}</span>
-            <span class="writing-item">
-              <a class="writing-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-              {%- if post.path contains '/journal/' -%}
-                <a class="content-type-badge content-type-badge--journal" href="{{ '/journal/' | relative_url }}">journal</a>
-              {%- elsif post.path contains '/home/' -%}
-                <span class="content-type-badge content-type-badge--note">note</span>
-              {%- endif -%}
-            </span>
-          </li>
-        {%- endfor -%}
-      </ul>
+    <ul class="writing-list home-entries">
+    {%- for post in home_posts limit: 3 -%}
+      {%- assign topic = post.tags | first -%}
+      <li>
+        <a class="home-entry" href="{{ post.url | relative_url }}">
+          <div class="home-entry-meta">
+            {%- if topic -%}<span class="home-entry-topic">{{ ui.tag_names[topic] | default: topic | escape }}</span>{%- endif -%}
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: ui.post_date }}</time>
+          </div>
+          <h3>{{ post.title | escape }}</h3>
+          {%- if post.description -%}<p>{{ post.description | escape }}</p>{%- endif -%}
+        </a>
+      </li>
     {%- endfor -%}
+    </ul>
+    <a class="archive-link" href="{{ home_path | append: 'blog/' | relative_url }}">{{ ui.all_writing }} <span aria-hidden="true">→</span></a>
   {%- else -%}
     <p class="empty-archive">{{ ui.empty_archive }}</p>
   {%- endif -%}

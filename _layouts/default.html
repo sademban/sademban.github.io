@@ -52,6 +52,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main_content">{{ ui.skip_to_content }}</a>
   {%- if page.tracking != false and site.gtm_id and site.gtm_id != "" -%}
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.gtm_id }}"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -59,9 +60,9 @@
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="site-title" href="{{ home_path | relative_url }}">{{ ui.site_title | default: site.title | escape }}</a>
+        <a class="site-title" href="{{ home_path | relative_url }}"{% if page.url == home_path %} aria-current="page"{% endif %}><span aria-hidden="true">~/</span>{{ site.github_username | default: site.title | escape }}</a>
         <nav class="site-nav" aria-label="{{ ui.navigation }}">
-          {%- assign nav_items = 'blog,tags,portfolio,about,contact' | split: ',' -%}
+          {%- assign nav_items = 'blog,portfolio,about,contact,tags' | split: ',' -%}
           {%- for item in nav_items -%}
             {%- assign nav_url = home_path | append: item | append: '/' -%}
             <a href="{{ nav_url | relative_url }}"{% if page.url == nav_url %} aria-current="page"{% endif %}>{{ ui[item] }}</a>

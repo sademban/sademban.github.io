@@ -10,12 +10,35 @@
   --site-code-bg: #223037;
   --site-code-block: #0b1115;
   --site-code-text: #e6f0f1;
-  --site-accent: #8cdec3;
+  --site-accent: var(--site-link);
   --site-badge-bg: #20313a;
   --site-badge-text: #cae0e7;
   --site-max-width: 728px;
   --site-content-width: 728px;
   --site-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --site-bg: #f8faf9;
+    --site-surface: #ffffff;
+    --site-text: #182a29;
+    --site-muted: #465b58;
+    --site-link: #006354;
+    --site-link-hover: #004638;
+    --site-border: #c9d8d4;
+    --site-code-bg: #e5eeeb;
+    --site-badge-bg: #e5eeeb;
+    --site-badge-text: #284c46;
+  }
+
+  code.highlighter-rouge {
+    background: var(--site-code-bg);
+    border-color: var(--site-border);
+    color: var(--site-text);
+    margin: 0;
+  }
 }
 
 * {
